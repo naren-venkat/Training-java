@@ -117,17 +117,42 @@
 
 //dowhile
 
-class Col1{
-    public static void main(String arg[]){
-        int i=0;
-        while(i<8)
-        {
-            do{
-                i++;
-                if(i==3)
-                    break;
-                System.out.println(i);
-            }while(i<5);
+// class Col1{
+//     public static void main(String arg[]){
+//         int i=0;
+//         while(i<8)
+//         {
+//             do{
+//                 i++;
+//                 if(i==3)
+//                     break;
+//                 System.out.println(i);
+//             }while(i<5);
+//         }
+//     }
+// }
+import java.util.Scanner;
+
+public class Col1 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+
+        while (n != 1 && n != 4) {
+            int sum = 0;
+            while (n > 0) {
+                int digit = n % 10;
+                sum += digit * digit;
+                n /= 10;
+            }
+            n = sum;
         }
+
+        if (n == 1) {
+            System.out.println("Stable");
+        } else {
+            System.out.println("Unstable");
+        }
+        sc.close();
     }
 }
