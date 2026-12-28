@@ -1,0 +1,136 @@
+----------------------------------------------------------UPCASTING AND DOWNCASTING------------------------------------------------------------------------------------
+PROGRAM 1:
+
+import java.util.*;
+
+public class Main{
+  public static void main(String []arg){
+    Circle r1=new Rect();
+    Rect r2=(Rect)r1;
+    r1.get(14);
+    r2.getRect(10,20);
+    r1.print();
+  }
+}
+class Circle{
+  int rad=0;
+public void get(int r){
+rad=r;
+}
+public void print(){
+  System.out.println(3.14*rad*rad);
+}
+}
+class Rect extends Circle{
+  int len=0,br=0;
+  public void getRect(int l,int b){
+    len=l;
+    br=b;
+  }
+  public void print(){
+    super.print();
+    System.out.println(len*br);
+  }
+}
+o/p:
+615.44
+200
+PS C:\Placement>
+-------------------------------------------------------------Abstract------------------------------------------------------------
+program 2:
+import java.util.*;
+class Day10
+{
+public static void main(String arg[ ])
+{
+Rectangle r=new Rectangle(5,10);
+System.out.println("Area of Rectangle ="+ r.area( ));
+System.out.println("Voulme of Rectangle =" + r.volume( ));
+}
+}
+abstract class Polygon
+{
+int a;
+Polygon(int s)
+{
+a=s;
+}
+abstract double area( );
+abstract double volume( );
+}
+class Rectangle extends Polygon
+{
+double side1, side2;
+Rectangle(double s1, double s2)
+{
+super(4);
+side1 = s1;
+side2 = s2;
+}
+double area( )
+{
+double a;
+a = side1 * side2;
+return a;
+}
+double volume( )
+{
+double V;
+V = 2*side1+2*side2;
+return V;
+}
+}
+o/p:
+Area of Rectangle =50.0
+Voulme of Rectangle =30.0
+PS C:\Placement>
+------------------------------------------------------------------------interface----------------------------------------------------------------------------------
+program 3:
+
+import java.util.*;
+public class Day10 {
+    public static void main(String args[]) {
+        Scanner sc=new Scanner(System.in);
+        int ch=sc.nextInt();
+        switch(ch) {
+            case 1:
+                vechicle v=new Bike();
+                int n=sc.nextInt();
+                v.engineType(n);
+                break;
+            case 2:
+                Electric_vechicle v1=new Bike();
+                int cap=sc.nextInt();
+                v1.powerCapacity(cap);
+                break;
+        }
+    }
+}
+interface vechicle {
+    void engineType(int n);
+}
+interface Electric_vechicle {
+    void powerCapacity(int cap);
+}
+class Bike implements vechicle, Electric_vechicle {
+    public void engineType(int ch){
+        if(ch==1)
+            System.out.println("Petrol");
+        if(ch==2)
+            System.out.println("Diesel");
+    }
+    public void powerCapacity(int c) {
+        System.out.println("Power capacity is:"+c);
+    }
+}
+o/p:
+1
+2
+Diesel
+PS C:\Placement>
+===============================================================================================================================
+home work leet code:
+Task questions 
+LeetCode problem nos
+1,26,35,48,55,75
+============================================================================================================================
