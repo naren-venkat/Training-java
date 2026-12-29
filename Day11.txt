@@ -1,0 +1,396 @@
+------------------------------------------EXCEPTIONHANDLING------------------------------------
+program 1:
+import java.util.*;
+public class Day11 {
+    public static void main(String args[]){
+        try{
+        Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+        int b=sc.nextInt();
+        System.out.println(a/b);
+    }
+    catch(ArithmeticException e){
+System.out.println("Divide by zero");
+    }
+    catch(InputMismatchException e){
+        System.out.println("Input format is wrong");
+    }
+}
+}
+o/p:
+in->12
+in->2.3
+
+0ut->Input format is wrong
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+program 2:
+import java.util.*;
+class Day11{
+  public static void main(String []args) throws Add_Excep{
+    Scanner sc=new Scanner(System.in);
+    int a=sc.nextInt();
+    int b=sc.nextInt();
+    int c=a+b;
+    if(c>500)
+    throw new Add_Excep();
+    else
+    System.out.println(c);
+  }
+}
+class Add_Excep extends Exception{
+  public Add_Excep(){
+    System.out.println("Exception Occured");
+  }
+}
+o/p:
+400
+200
+Exception Occured
+Exception in thread "main" Add_Excep
+        at Day11.main(Day11.java:27)
+PS C:\Placement> 
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+program 3:
+import java.util.*;
+
+class Main{
+  public static void main(String []args) throws Add_Excep{
+    Scanner sc=new Scanner(System.in);
+    int a=sc.nextInt();
+    if(a>100 || a<0)
+    throw new Add_Excep();
+    int b=sc.nextInt();
+    if(b>100 || b<0)
+    throw new Add_Excep();
+    int c=sc.nextInt();
+    if(c>100 || c<0)
+    throw new Add_Excep();
+    int d=a+b+c;
+    System.out.println(d);
+  }
+}
+class Add_Excep extends Exception{
+  public Add_Excep(){
+    System.out.println("Invalid Value Expcetoin");
+  }
+}o/p:
+in->100
+340
+265
+
+out->Invalid Value Expcetoin
+Exception in thread "main" Add_Excep
+        at Day11.main(Day11.java:48)
+PS C:\Placement> 
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+program 4:
+problem statement:
+
+import java.util.Scanner;
+class InvalidAgeException extends Exception {
+    InvalidAgeException(String msg){ 
+        super(msg);
+    }
+}
+class InvalidSeatQuantityException extends Exception{
+    InvalidSeatQuantityException(String msg){ 
+        super(msg);
+    }
+}
+class InsufficientSeatsException extends Exception{
+    InsufficientSeatsException(String msg){ 
+        super(msg);
+    }
+}
+class FlightReservation {
+    private int availableSeats;
+    private long totalRevenue;
+    private int successfulBookings;
+    private int failedBookings;
+    FlightReservation(int seats){
+        availableSeats=seats;
+    }
+    void reserveSeats(String name,int age,int seats)
+            throws InvalidAgeException,InvalidSeatQuantityException,InsufficientSeatsException {
+        if (age<18){
+            failedBookings++;
+            throw new InvalidAgeException("Invalid Age");
+        }
+        if (seats<1||seats>6){
+            failedBookings++;
+            throw new InvalidSeatQuantityException("Invalid Seat Quantity");
+        }
+        if (seats>availableSeats) {
+            failedBookings++;
+            throw new InsufficientSeatsException("Insufficient Seats");
+        }
+        availableSeats-=seats;
+        totalRevenue+=seats*2500L;
+        successfulBookings++;
+    }
+    int getAvailableSeats(){
+         return availableSeats; 
+        }
+    long getTotalRevenue(){ 
+        return totalRevenue; 
+    }
+    void displaySummary(){
+        System.out.println(availableSeats);
+        System.out.println(totalRevenue);
+        System.out.println(successfulBookings+" "+failedBookings);
+    }
+}
+public class Day11{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        if (!sc.hasNextInt()) return;
+        int S=sc.nextInt();
+        int N=sc.nextInt();
+        FlightReservation flight=new FlightReservation(S);
+        for (int i=0;i<N;i++){
+            String name=sc.next();
+            int age=sc.nextInt();
+            int seats=sc.nextInt();
+            try {
+                flight.reserveSeats(name,age,seats);
+                System.out.println(name+"Booking Confirmed");
+            } catch (InvalidAgeException|InvalidSeatQuantityException|InsufficientSeatsException e) {
+                System.out.println(name+" "+e.getMessage());
+            }
+        }
+        flight.displaySummary();
+    }
+}
+o/p:
+20 3
+Arun 25 4
+ArunBooking Confirmed
+Meera 30 50
+Meera Invalid Seat Quantity
+David 22 3
+DavidBooking Confirmed
+13
+17500
+2 1
+PS C:\Placement> 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+program 5:
+problem statement:
+The Industrial Machine Safety Monitoring System
+Difficulty: Advanced
+
+Concepts: Custom exception hierarchy, exception propagation across methods, nested try-catch and finally.
+
+Problem Statement
+An industrial manufacturing organization managed by Dr. Fernandez operates automated machines responsible for processing raw materials.
+Every machine continuously monitors three important parameters: operating temperature, pressure and electrical voltage.
+For safe operation, the machine temperature must not exceed 100°C, pressure must not exceed 200 units, and voltage must remain between 180 and 250 volts, inclusive.
+Whenever an unsafe condition is detected, the machine must immediately stop processing the current production cycle.
+The monitoring system is divided into three layers. The sensor layer validates the readings, the controller layer manages the machine's operation, and the monitoring application records the final result.
+The engineering team wants all machine-related exceptions to belong to a common exception hierarchy.
+If multiple unsafe conditions occur simultaneously, temperature must be checked first, followed by pressure and voltage.
+Every successful production cycle produces 50 products. Failed cycles produce no products.
+
+Class and Method Requirements
+
+Parent exception class:
+- MachineException extends Exception
+
+Child exception classes:
+TemperatureException extends MachineException
+PressureException extends MachineException
+VoltageException extends MachineException
+
+Class: SensorValidator
+
+Methods:
+void validateTemperature(int temperature)
+void validatePressure(int pressure)
+void validateVoltage(int voltage)
+
+Class: MachineController
+
+Methods:
+void validateSensors(int temperature, int pressure, int voltage)
+void executeCycle(int temperature, int pressure, int voltage)
+
+Exceptions must propagate from the sensor methods through the controller methods to the monitoring application.
+Use a finally block inside executeCycle() to display Cycle Closed, whether the cycle succeeds or fails.
+The outer monitoring application must catch the propagated exceptions and display the corresponding error message.
+
+Input Format
+The first line contains an integer N representing the number of production cycles.
+The next N lines contain temperature, pressure and voltage readings.
+
+Output Format
+For every production cycle, first print Cycle Closed.
+On the next line, print one of the following messages:
+
+Production Successful
+Temperature Alert
+Pressure Alert
+Voltage Alert
+After processing all cycles, print the total successful cycles, failed cycles and manufactured products on a single line.
+
+Sample Input 1:
+3
+80 150 220
+90 180 200
+100 200 250
+
+Sample Output 1:
+Cycle Closed
+Production Successful
+Cycle Closed
+Production Successful
+Cycle Closed
+Production Successful
+3 0 150
+
+Sample Input 2:
+3
+110 150 220
+80 250 220
+80 150 260
+
+Sample Output 2:
+Cycle Closed
+Temperature Alert
+Cycle Closed
+Pressure Alert
+Cycle Closed
+Voltage Alert
+0 3 0
+
+Sample Input 3:
+2
+120 300 150
+90 250 260
+
+Sample Output 3:
+Cycle Closed
+Temperature Alert
+Cycle Closed
+Pressure Alert
+0 2 0
+
+Sample Input 4:
+3
+100 200 180
+100 200 250
+100 200 179
+
+Sample Output 4:
+Cycle Closed
+Production Successful
+Cycle Closed
+Production Successful
+Cycle Closed
+Voltage Alert
+2 1 100
+
+Sample Input 5:
+1
+50 100 220
+
+Sample Output 5:
+Cycle Closed
+Production Successful
+1 0 50
+
+Sample Input 6:
+4
+101 100 200
+80 200 220
+70 201 230
+60 150 250
+
+Sample Output 6:
+Cycle Closed
+Temperature Alert
+Cycle Closed
+Production Successful
+Cycle Closed
+Pressure Alert
+Cycle Closed
+Production Successful
+2 2 100
+
+Constraints:
+
+1 ≤ N ≤ 10⁵
+0 ≤ temperature ≤ 500
+0 ≤ pressure ≤ 1000
+0 ≤ voltage ≤ 500
+All custom exceptions must inherit from MachineException.
+Exceptions must propagate through multiple method calls.
+Use specific catch blocks before any general parent exception catch block.
+The finally block must execute exactly once per cycle.
+A failed cycle must not produce any products.
+Expected time complexity: O(N).
+Expected auxiliary space complexity: O(1).
+
+PROGRAM:
+import java.util.Scanner;
+class MachineException extends Exception{
+    public final String alert;
+    MachineException(String alert){
+        this.alert=alert;
+    }
+public String getMessage() {
+        return alert;
+    }
+}
+public class Day11{
+    static void validate(int temperature,int pressure,int voltage)
+            throws MachineException{
+        if (temperature>100)throw new MachineException("Temperature Alert");
+        if (pressure>200)throw new MachineException("Pressure Alert");
+        if (voltage<180 || voltage>250)throw new MachineException("Voltage Alert");
+    }
+    static void executeCycle(int temperature,int pressure,int voltage)
+            throws MachineException{
+        try {
+            validate(temperature,pressure,voltage);
+        } finally{
+            System.out.println("Cycle Closed");
+        }
+    }
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int successCount=0,failedCount=0,totalProducts=0;
+        for (int i=0;i<n;i++){
+            int temperature=sc.nextInt();
+            int pressure=sc.nextInt();
+            int voltage=sc.nextInt();
+            try {
+                executeCycle(temperature,pressure,voltage);
+                System.out.println("Production Successful");
+                successCount++;
+                totalProducts+=50;
+            } catch (MachineException e){
+                System.out.println(e.getMessage());
+                failedCount++;
+            }
+        }
+        System.out.println(successCount+ " " +failedCount+ " " +totalProducts);
+        sc.close();
+    }
+}
+o/p:
+3
+80 150 220
+90 180 200
+Cycle Closed
+Production Successful
+Cycle Closed
+Production Successful
+100 200 250
+Cycle Closed
+Production Successful
+3 0 150
+PS C:\Placement> 
+-------------------------------------------------------------------------------------------------------------------------------------------------
+program 6:
+problemstatement:
