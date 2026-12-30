@@ -1,0 +1,207 @@
+===========================================================================WRAPPER CLASS OPERATION=================================================================
+
+
+----------------------TYPE 1----------------------------------------PRIMITIVE NUMBER INTO NUMBER OBJECT----------------------------------------------------
+PROGRAM 1:
+import java.util.*;
+public class Day12 {
+    public static void main(String args[]){
+        int a=5;
+        String s1="15";
+        Integer a2=new Integer(s1);
+        Integer a1=new Integer(a);
+        System.out.println(a2+" "+a1);
+    }
+}
+o/p:
+15 5
+------------------TYPE 2--------------------------------------------OBJECT NUMBER INTO PRIMITIVE NUMBER-----------------------------------------------------------
+PROGRAM 2:
+import java.util.*;
+
+class Day12{
+  public static void main(String []args){
+    Integer a=10;
+    int a1=a.intValue();
+    System.out.println(a1);
+  }
+}
+o/p:
+10
+------------------TYPE 3-------------------------------------------PRIMITIVE NUMBER TO STRING OBJECT---------------------------------------------------------------
+PROGRAM 3:
+import java.util.*;
+class Day12{
+  public static void main(String []args){
+    int a=100;
+    String s1=Integer.toString(a);
+    System.out.println(s1);
+  }
+}
+o/p:
+100
+------------------TYPE 4-------------------------------------------STRING OBJECT TO NUMBER OBJECT--------------------------------------------------------------------------
+PROGRAM 4:
+class Day12{
+    public static void main(String arg[]){
+        int n=arg.length;
+        int sum=0;
+        for(int i=0;i<n;i++){
+            sum=sum+Integer.parseInt(arg[i]);
+        }
+        System.out.println(sum);
+    }
+}
+o/p:
+PS C:\Placement> javac Day12.java
+PS C:\Placement> java Day12 1 2 3 4 5
+15
+------------------TYPE 5-------------------------------------------NUMBER STRING OBJECT TO PRIMITIVE NUMBERS--------------------------------------------------------------
+PROGRAM 5:
+class Day12{
+    public static void main(String arg[]){
+        String s1="123";
+        Integer i=Integer.valueOf(s1);
+        System.out.println(i);
+    }
+}
+o/p:
+123
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+								USER-DEFINED PACKAGE(EG:PROGRAM)
+program 6:
+
+package program:
+
+package College;
+public class Student
+{
+public Student(int roll,String name,double avg)
+{
+    r=roll;
+    n=name;
+    a=avg;
+}
+public void print()
+{
+    System.out.println("Student Rollno:"+r);
+    System.out.println("Student Name:"+n);
+    System.out.println("Student Average:"+a);
+}
+}
+
+stud.java:
+program:
+import College.*;
+class stud
+{
+    public static void main(String arg[])
+    {
+        Student s1=new Student(101,"Sabari",95.5);
+        s1.print();
+    }
+}
+=======================================================================================================================================================
+program 7:
+
+import java.net.*;
+import java.io.*;
+class chatServer
+{
+public static void main (String args[]) throws Exception
+{
+ServerSocket ss ;
+DataInputStream uin ;
+DataInputStream din ;
+PrintStream p ;
+Socket s ;
+try
+{
+ss = new ServerSocket (1711) ;
+s = ss.accept();
+din = new DataInputStream (s.getInputStream() ) ;
+uin = new DataInputStream (System.in) ;
+p = new PrintStream (s.getOutputStream() ) ;
+String str ;
+String str1 ;
+while(true)
+{
+str = din.readLine() ;
+while ( !(str.equalsIgnoreCase("end") ) )
+{
+System.out.println ("Message from Client : " + str ) ;
+System.out.print ("Enter the message : " ) ;
+str1 = uin.readLine();
+p.println(str1);
+str = din.readLine();
+}
+}
+}
+catch(IOException e)
+{
+}
+}
+}
+
+import java.net.*;
+import java.io.*;
+class chatClient
+{
+public static void main (String args[]) throws Exception
+{
+Socket s ;
+DataInputStream dis;
+PrintStream p;
+InetAddress i = InetAddress.getLocalHost();
+String msg ;
+s = new Socket (i,1711) ;
+dis = new DataInputStream(s.getInputStream());
+p = new PrintStream(s.getOutputStream());
+DataInputStream uin = new DataInputStream (System.in) ;
+String str;
+System.out.print( "Enter the message : " ) ;
+str = uin.readLine();
+while(!(str.equalsIgnoreCase("end")))
+{
+p.println(str);
+msg=dis.readLine();
+System.out.println( "Message from Server : " + msg ) ;
+System.out.print( "Enter the message : " ) ;
+str = uin.readLine() ;
+}
+}
+}
+---------------------------------------------------------------------------------------------------------------------------------------------
+program 8:
+
+import java.util.*;
+public class Day12{
+    public static void main(String args[]){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        int key=sc.nextInt();
+        for(int i=0;i<n;i++)
+        {
+            if(key==arr[i])
+            {
+                System.out.println("Found:"+(i+1));
+                System.exit(0);
+            }
+        }
+        System.out.println("Not Found");
+    }
+}
+o/p:
+5
+12
+34
+45
+67
+89
+90
+Not Found
+PS C:\Placement> 
+===================================================================================================================================================================
